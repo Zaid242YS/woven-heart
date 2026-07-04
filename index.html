@@ -1,0 +1,998 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Woven Heart — A 2027 Reflection Journal | The Balanced Middle Path Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --ink:#1E2A22;
+    --ink-soft:#3C4A3E;
+    --parchment:#F2E8D2;
+    --parchment-deep:#E7D8AC;
+    --parchment-card:#FBF6E8;
+    --line: rgba(30,42,34,0.16);
+    --line-strong: rgba(30,42,34,0.30);
+
+    --gold:#A8762C;
+    --gold-soft:#DDBE7C;
+    --gold-tint:#F3E7C9;
+
+    --teal:#0E4D46;
+    --teal-soft:#5C9089;
+    --teal-tint:#DCEAE6;
+
+    --maroon:#7C2D2D;
+    --maroon-soft:#B3706C;
+    --maroon-tint:#F0DEDA;
+
+    --indigo:#2C3E63;
+    --indigo-soft:#7686A6;
+    --indigo-tint:#DDE3EE;
+
+    --shadow: 0 1px 2px rgba(30,20,10,0.06), 0 8px 24px rgba(30,20,10,0.08);
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(168,118,44,0.10), transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(14,77,70,0.08), transparent 55%),
+      var(--parchment);
+    color:var(--ink);
+    font-family:'Literata', Georgia, serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background: var(--gold-tint); color:var(--ink); }
+
+  a{ color:inherit; }
+
+  button{
+    font-family:'Karla', sans-serif;
+    cursor:pointer;
+    border:none;
+    background:none;
+    color:inherit;
+  }
+  button:focus-visible, [tabindex]:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible{
+    outline: 2.5px solid var(--indigo);
+    outline-offset: 2px;
+  }
+
+  textarea, input, select{
+    font-family:'Literata', serif;
+    background: #fff;
+    border:1px solid var(--line-strong);
+    border-radius:8px;
+    padding:10px 12px;
+    color:var(--ink);
+    font-size:0.98rem;
+  }
+  textarea{ width:100%; resize:vertical; min-height:88px; line-height:1.5; }
+
+  .arabic{
+    font-family:'Amiri', serif;
+    direction: rtl;
+  }
+
+  .eyebrow{
+    font-family:'Karla', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:0.72rem;
+    font-weight:600;
+    color: var(--ink-soft);
+  }
+
+  /* ============ HEADER ============ */
+  header.masthead{
+    padding: 44px 24px 28px;
+    text-align:center;
+    border-bottom: 1px solid var(--line);
+    position:relative;
+  }
+  .bismillah{
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--teal);
+    margin: 0 0 6px;
+    font-weight:400;
+  }
+  .bismillah .rahman{
+    color: var(--gold);
+  }
+  .bismillah-gloss{
+    font-family:'Karla', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:.06em;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    margin: 0 0 6px;
+    color: var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-family:'Karla', sans-serif;
+    font-size:0.95rem;
+    color: var(--ink-soft);
+    margin:0 0 4px;
+  }
+  .virtue-key{
+    display:flex; justify-content:center; gap:18px; flex-wrap:wrap;
+    margin-top:18px; font-family:'Karla',sans-serif; font-size:0.78rem;
+  }
+  .virtue-key span{ display:flex; align-items:center; gap:6px; color:var(--ink-soft); }
+  .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .dot.shukr{ background:var(--gold); }
+  .dot.sadaqah{ background:var(--teal); }
+  .dot.istighfar{ background:var(--maroon); }
+  .dot.tazkiyah{ background:var(--indigo); }
+
+  /* ============ BRAID SIGNATURE ============ */
+  .braid-wrap{ max-width:920px; margin: 0 auto; padding: 20px 24px 4px; }
+  .braid-wrap svg{ width:100%; height:auto; display:block; }
+
+  /* ============ MONTH NAV ============ */
+  nav.month-nav{
+    max-width:1040px; margin:0 auto; padding: 10px 20px 0;
+    display:flex; gap:8px; overflow-x:auto; scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav.month-nav::-webkit-scrollbar{ height:6px; }
+  nav.month-nav::-webkit-scrollbar-thumb{ background: var(--parchment-deep); border-radius:4px; }
+  .month-tab{
+    flex:0 0 auto;
+    font-family:'Karla', sans-serif;
+    font-weight:600;
+    font-size:0.82rem;
+    letter-spacing:.03em;
+    padding: 10px 16px 12px;
+    color: var(--ink-soft);
+    background: var(--parchment-card);
+    border:1px solid var(--line);
+    border-bottom:none;
+    border-radius: 10px 10px 0 0;
+    position:relative;
+    top:1px;
+  }
+  .month-tab .n{ display:block; font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; color:var(--ink); }
+  .month-tab[aria-selected="true"]{
+    background: #fff;
+    color: var(--teal);
+    border-color: var(--line-strong);
+    box-shadow: 0 -3px 0 var(--teal) inset;
+  }
+  .month-tab .badge{
+    display:inline-block; margin-left:4px; font-size:0.66rem; color:var(--gold); font-weight:700;
+  }
+
+  /* ============ MAIN FOLIO ============ */
+  main{
+    max-width:1040px; margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line-strong);
+    border-top:none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px 28px 36px;
+  }
+  @media (max-width:640px){ main{ padding:22px 16px 28px; } }
+
+  .folio-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;
+    padding-bottom:18px; border-bottom:1px dashed var(--line-strong); margin-bottom:22px;
+  }
+  .folio-head h2{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.9rem; margin:0 0 6px; color:var(--ink);
+  }
+  .intention{
+    max-width:560px; font-size:0.95rem; color: var(--ink-soft); font-style:italic;
+  }
+  .month-stats{
+    font-family:'Karla',sans-serif; font-size:0.78rem; color:var(--ink-soft); text-align:right; white-space:nowrap;
+  }
+  .month-stats strong{ color:var(--teal); font-size:1.1rem; display:block; font-family:'Fraunces',serif; }
+
+  .legend-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px;
+  }
+  .legend-chip{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Karla',sans-serif; font-size:0.76rem; font-weight:600;
+    padding:7px 12px; border-radius:999px; border:1px solid var(--line-strong);
+  }
+  .legend-chip .ar{ font-family:'Amiri',serif; font-size:0.95rem; opacity:0.85; }
+  .legend-chip.shukr{ background:var(--gold-tint); color:#6b501f; }
+  .legend-chip.sadaqah{ background:var(--teal-tint); color:#0b3a35; }
+  .legend-chip.istighfar{ background:var(--maroon-tint); color:#5c2020; }
+  .legend-chip.tazkiyah{ background:var(--indigo-tint); color:#22304e; }
+
+  /* ============ CALENDAR GRID ============ */
+  .cal-grid{
+    display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; margin-bottom:26px;
+  }
+  .cal-dow{
+    font-family:'Karla',sans-serif; font-size:0.66rem; text-transform:uppercase; letter-spacing:.08em;
+    color: var(--ink-soft); text-align:center; padding-bottom:4px;
+  }
+  .cal-cell{
+    aspect-ratio:1/0.82;
+    border-radius:9px;
+    border:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'Karla',sans-serif; font-size:0.86rem; font-weight:600;
+    position:relative; color:var(--ink);
+    background:var(--parchment-card);
+  }
+  .cal-cell.empty{ visibility:hidden; }
+  .cal-cell.shukr{ background:var(--gold-tint); }
+  .cal-cell.sadaqah{ background:var(--teal-tint); }
+  .cal-cell.istighfar{ background:var(--maroon-tint); }
+  .cal-cell.tazkiyah{ background:var(--indigo-tint); }
+  .cal-cell[aria-pressed="true"]{ border-color:var(--ink); box-shadow:0 0 0 2px var(--ink) inset; }
+  .cal-cell .fill-dot{
+    width:6px; height:6px; border-radius:50%; background:var(--ink); margin-top:3px;
+    opacity:0; transform:scale(0);
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  .cal-cell.has-entry .fill-dot{ opacity:1; transform:scale(1); }
+  .cal-cell:hover{ filter:brightness(0.97); }
+
+  /* ============ DAY PANEL ============ */
+  .day-panel{
+    border:1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 24px;
+    background: linear-gradient(180deg, #fff, var(--parchment-card));
+  }
+  @media (max-width:640px){ .day-panel{ padding:16px; } }
+
+  .day-head{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    margin-bottom: 14px;
+  }
+  .day-date{ font-family:'Fraunces',serif; font-size:1.35rem; font-weight:600; }
+  .virtue-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Karla',sans-serif; font-weight:700; font-size:0.8rem;
+    padding:6px 14px; border-radius:999px; color:#fff;
+  }
+  .virtue-pill .ar{ font-family:'Amiri',serif; font-weight:400; font-size:1rem; }
+  .virtue-pill.shukr{ background:var(--gold); }
+  .virtue-pill.sadaqah{ background:var(--teal); }
+  .virtue-pill.istighfar{ background:var(--maroon); }
+  .virtue-pill.tazkiyah{ background:var(--indigo); }
+
+  .prompt{
+    font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; line-height:1.5;
+    color: var(--ink); margin: 4px 0 16px; padding-left:14px; border-left:3px solid var(--line-strong);
+  }
+
+  .field-label{
+    font-family:'Karla',sans-serif; font-weight:700; font-size:0.74rem; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--ink-soft); display:block; margin:18px 0 6px;
+  }
+
+  .trackers{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px;
+  }
+  @media (max-width:700px){ .trackers{ grid-template-columns:1fr; } }
+
+  .tracker-card{
+    border:1px solid var(--line); border-radius:10px; padding:14px; background:#fff;
+  }
+  .tracker-card h4{
+    margin:0 0 10px; font-family:'Karla',sans-serif; font-size:0.8rem; text-transform:uppercase;
+    letter-spacing:.05em; display:flex; align-items:center; gap:7px;
+  }
+  .gratitude-line{ display:flex; gap:8px; margin-bottom:7px; }
+  .gratitude-line input{ flex:1; font-size:0.9rem; padding:7px 10px; }
+
+  .sadaqah-row{ display:flex; gap:8px; }
+  .sadaqah-row input{ flex:1.4; font-size:0.9rem; padding:7px 10px; }
+  .sadaqah-row select{ flex:1; font-size:0.85rem; padding:7px 8px; }
+
+  .istighfar-counter{ display:flex; align-items:center; gap:14px; }
+  .counter-btn{
+    width:40px; height:40px; border-radius:50%; background:var(--maroon-tint);
+    color:var(--maroon); font-size:1.3rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--maroon-soft);
+    transition: transform .1s ease;
+  }
+  .counter-btn:active{ transform:scale(0.9); }
+  .counter-num{ font-family:'Fraunces',serif; font-size:1.8rem; font-weight:600; color:var(--maroon); min-width:34px; text-align:center; }
+  .counter-caption{ font-family:'Karla',sans-serif; font-size:0.72rem; color:var(--ink-soft); }
+
+  .save-row{
+    display:flex; align-items:center; gap:14px; margin-top:22px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Karla',sans-serif; font-weight:700; font-size:0.85rem;
+    padding:11px 22px; border-radius:999px; letter-spacing:.02em;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--teal); color:#fff; box-shadow:0 4px 14px rgba(14,77,70,0.28); }
+  .btn-ghost{ background:transparent; border:1px solid var(--line-strong); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--parchment-card); }
+  .save-status{ font-family:'Karla',sans-serif; font-size:0.78rem; color:var(--teal-soft); }
+
+  /* ============ TOOLBAR ============ */
+  .toolbar{
+    max-width:1040px; margin:22px auto 0; padding: 0 4px;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .toolbar-group{ display:flex; gap:10px; flex-wrap:wrap; }
+  .btn-danger{
+    background:transparent; border:1px solid var(--maroon-soft); color:var(--maroon);
+  }
+  .btn-danger:hover{ background:var(--maroon-tint); }
+  .btn-danger.armed{ background:var(--maroon); color:#fff; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    max-width:1040px; margin:38px auto 60px; padding:24px 20px 0;
+    border-top:1px solid var(--line); text-align:center;
+  }
+  footer .brand{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; color:var(--ink);
+  }
+  footer .by{
+    font-family:'Karla',sans-serif; font-size:0.78rem; color:var(--ink-soft); margin-top:4px;
+  }
+  footer .storage-note{
+    font-family:'Karla',sans-serif; font-size:0.68rem; color:var(--ink-soft); opacity:0.75; margin-top:14px;
+  }
+
+  /* toast */
+  #toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--parchment); font-family:'Karla',sans-serif; font-size:0.85rem;
+    padding:12px 20px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,0.25);
+    opacity:0; pointer-events:none; transition: opacity .25s ease, transform .25s ease;
+    z-index:50; max-width:88vw; text-align:center;
+  }
+  #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="bismillah arabic">بِسْمِ اللَّهِ <span class="rahman">الرَّحْمَٰنِ</span> الرَّحِيمِ</p>
+  <p class="bismillah-gloss">In the name of Allah, the Most Gracious, the Most Merciful</p>
+  <h1 class="title">The Woven Heart</h1>
+  <p class="subtitle">A Daily Reflection Journal for the Year 2027</p>
+  <p class="subtitle" style="opacity:.75;">Gratitude (Shukr) · Charity (Sadaqah) · Seeking Forgiveness (Istighfar) — three threads, woven daily</p>
+  <div class="virtue-key">
+    <span><i class="dot shukr"></i> Shukr — Gratitude</span>
+    <span><i class="dot sadaqah"></i> Sadaqah — Charity</span>
+    <span><i class="dot istighfar"></i> Istighfar — Forgiveness</span>
+    <span><i class="dot tazkiyah"></i> Tazkiyah — Integration</span>
+  </div>
+</header>
+
+<div class="braid-wrap" aria-hidden="true">
+  <svg viewBox="0 0 900 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C 75,0 150,60 225,30 C 300,0 375,60 450,30 C 525,0 600,60 675,30 C 750,0 825,60 900,30" fill="none" stroke="var(--gold-soft)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0,30 C 75,60 150,0 225,30 C 300,60 375,0 450,30 C 525,60 600,0 675,30 C 750,60 825,0 900,30" fill="none" stroke="var(--teal-soft)" stroke-width="5" stroke-linecap="round" transform="translate(0,0)"/>
+    <path d="M0,30 C 37.5,15 112.5,45 187.5,30 C 262.5,15 337.5,45 412.5,30 C 487.5,15 562.5,45 637.5,30 C 712.5,15 787.5,45 862.5,30 L900,30" fill="none" stroke="var(--maroon-soft)" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  </svg>
+</div>
+
+<nav class="month-nav" id="monthNav" role="tablist" aria-label="Select month"></nav>
+
+<main id="folio" role="tabpanel"></main>
+
+<div class="toolbar">
+  <div class="toolbar-group">
+    <button class="btn btn-ghost" id="exportMonthBtn">Export This Month as PDF</button>
+    <button class="btn btn-ghost" id="exportYearBtn">Export Full Year as PDF</button>
+  </div>
+  <div class="toolbar-group">
+    <button class="btn btn-danger" id="eraseBtn">Erase All Journal Data</button>
+  </div>
+</div>
+
+<footer>
+  <div class="brand">The Balanced Middle Path Academy</div>
+  <div class="by">Developed by Zaid Adib Ansari &nbsp;·&nbsp; Creed-to-Commerce™ &nbsp;·&nbsp; 1448–1449 AH / 2027 CE</div>
+  <div class="storage-note">Your reflections are saved privately to this app's storage on this account. Use "Export as PDF" to keep a personal copy, and "Erase All Journal Data" to permanently clear everything.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= DATA ================= */
+const YEAR = 2027;
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW = ["S","M","T","W","T","F","S"];
+
+const VIRTUES = {
+  shukr:      { en:"Gratitude",            ar:"الشُّكْر",      color:"gold",    tint:"gold-tint",
+                desc:"Recognizing and giving thanks for the blessings Allah has placed in your life." },
+  sadaqah:    { en:"Sadaqah (Charity)",     ar:"الصَّدَقَة",    color:"teal",    tint:"teal-tint",
+                desc:"Giving freely of wealth, time, or kindness, seeking nothing but the pleasure of Allah." },
+  istighfar:  { en:"Seeking Forgiveness",   ar:"الاِسْتِغْفَار", color:"maroon",  tint:"maroon-tint",
+                desc:"Turning back to Allah in humility, naming your shortcomings, and asking for His mercy." },
+  tazkiyah:   { en:"Integration",           ar:"التَّزْكِيَة",   color:"indigo",  tint:"indigo-tint",
+                desc:"Weaving gratitude, generosity, and repentance into one purified state of the heart." }
+};
+
+const PROMPTS = {
+  shukr: [
+    "Name three blessings today that you almost took for granted.",
+    "Whose kindness benefited you this week — have you thanked them, or thanked Allah for them?",
+    "Recall a hardship that later revealed a hidden blessing. What did it teach you?",
+    "Which of your senses or abilities deserves more gratitude today?",
+    "Write a short line of thanks, in your own words, for exactly where you are right now."
+  ],
+  sadaqah: [
+    "What did you give today — time, money, knowledge, or a smile — and to whom?",
+    "Is there a need nearby you've been meaning to address? What is one small step today?",
+    "Reflect on giving quietly, without being seen. How does it change the intention behind a gift?",
+    "Who in your life could use your time more than your money right now?",
+    "What comfort or habit could you trim this week in order to give more freely?"
+  ],
+  istighfar: [
+    "What is one action today you wish you could take back? Sit with it honestly.",
+    "Write a short istighfar, in your own words, for a pattern you keep repeating.",
+    "Who might you owe an apology to, and what is holding you back?",
+    "How did seeking forgiveness change your heart the last time you truly meant it?",
+    "What boundary or habit would help you avoid repeating today's shortcoming?"
+  ],
+  tazkiyah: [
+    "Looking back at this stretch of days, where did gratitude, giving, and repentance meet?",
+    "Which of the three virtues came easiest this month — and which needs more attention?",
+    "Write a short note to yourself for next month, weaving all three threads together.",
+    "How has your heart shifted since the first day of this month?",
+    "What single intention will you carry forward from everything you've reflected on?"
+  ]
+};
+
+// Short, original monthly intentions (not quotations) referencing general themes,
+// with plain verse references for further personal study rather than quoted text.
+const MONTH_INTENTIONS = [
+  "Begin the year by counting what remains, not only what was lost. (cf. Qur'an 14:7)",
+  "Let a cold month remind you that warmth given to others returns to you multiplied. (cf. Qur'an 2:271)",
+  "Spring is a rehearsal in resurrection — notice what is being revived in you. (cf. Qur'an 30:50)",
+  "Small, steady giving outlasts grand gestures made once and forgotten. (cf. hadith on regular deeds)",
+  "Gratitude spoken aloud tends to multiply; keep a running account of it this month.",
+  "Halfway through the year is a fair place to pause and take honest stock.",
+  "Heat tests patience — let istighfar cool what frustration would otherwise inflame.",
+  "Generosity in the ordinary days matters as much as generosity in the remarkable ones.",
+  "A new season of routine is a chance to rebuild habits of remembrance from the ground up.",
+  "Repentance is not one dramatic turn but many small returns — practice the turning.",
+  "As the year narrows, let gratitude and charity narrow the distance between intention and action.",
+  "Close the year the way you hope to be judged — with an honest account and a returning heart."
+];
+
+/* ================= HELPERS ================= */
+function pad(n){ return String(n).padStart(2,'0'); }
+function daysInMonth(m){ return new Date(YEAR, m+1, 0).getDate(); }
+function firstWeekday(m){ return new Date(YEAR, m, 1).getDay(); }
+function dateStr(m, d){ return `${YEAR}-${pad(m+1)}-${pad(d)}`; }
+function virtueForDay(d){ if(d<=7) return 'shukr'; if(d<=14) return 'sadaqah'; if(d<=21) return 'istighfar'; return 'tazkiyah'; }
+function promptForDay(m,d,key){ const arr = PROMPTS[key]; return arr[(m*3+d) % arr.length]; }
+function formatLongDate(m,d){
+  return new Date(YEAR, m, d).toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 2600);
+}
+
+/* ================= STORAGE =================
+   Uses window.storage when running inside a Claude.ai artifact.
+   Falls back to localStorage automatically when deployed standalone
+   (e.g. on Vercel/GitHub Pages), so the app works in both places. */
+const HAS_CLAUDE_STORAGE = (typeof window !== 'undefined' && window.storage && typeof window.storage.get === 'function');
+const LS_PREFIX = 'woven-heart:';
+
+async function storageList(prefix){
+  if(HAS_CLAUDE_STORAGE){
+    try{ const res = await window.storage.list(prefix, false); return (res && res.keys) ? res.keys : []; }
+    catch(e){ return []; }
+  }
+  const out = [];
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith(LS_PREFIX+prefix)) out.push(k.slice(LS_PREFIX.length));
+  }
+  return out;
+}
+async function storageGet(key){
+  if(HAS_CLAUDE_STORAGE){
+    try{ const res = await window.storage.get(key, false); return res ? JSON.parse(res.value) : null; }
+    catch(e){ return null; }
+  }
+  try{ const raw = localStorage.getItem(LS_PREFIX+key); return raw ? JSON.parse(raw) : null; }
+  catch(e){ return null; }
+}
+async function storageSet(key, obj){
+  if(HAS_CLAUDE_STORAGE){
+    try{ const res = await window.storage.set(key, JSON.stringify(obj), false); return !!res; }
+    catch(e){ console.error('save failed', e); return false; }
+  }
+  try{ localStorage.setItem(LS_PREFIX+key, JSON.stringify(obj)); return true; }
+  catch(e){ console.error('save failed', e); return false; }
+}
+async function storageDelete(key){
+  if(HAS_CLAUDE_STORAGE){
+    try{ await window.storage.delete(key, false); }catch(e){ /* ignore */ }
+    return;
+  }
+  try{ localStorage.removeItem(LS_PREFIX+key); }catch(e){ /* ignore */ }
+}
+
+function emptyEntry(){
+  return { reflection:"", gratitudes:["","",""], sadaqah:{ desc:"", type:"Time" }, istighfarCount:0 };
+}
+
+/* ================= STATE ================= */
+let currentMonth = 0;
+let selectedDay = 1;
+let monthEntryKeys = new Set(); // days (numbers) that have saved entries, for current month
+let currentEntry = emptyEntry();
+let saveTimer = null;
+
+/* ================= RENDER: NAV ================= */
+function renderMonthNav(){
+  const nav = document.getElementById('monthNav');
+  nav.innerHTML = '';
+  MONTH_NAMES.forEach((name, i)=>{
+    const tab = document.createElement('button');
+    tab.className = 'month-tab';
+    tab.role = 'tab';
+    tab.setAttribute('aria-selected', i === currentMonth ? 'true':'false');
+    tab.innerHTML = `<span class="n">${String(i+1).padStart(2,'0')}</span>${name}`;
+    tab.addEventListener('click', ()=> selectMonth(i));
+    nav.appendChild(tab);
+  });
+}
+
+async function selectMonth(i){
+  currentMonth = i;
+  const keys = await storageList(`entry:${YEAR}-${pad(i+1)}-`);
+  monthEntryKeys = new Set(keys.map(k => parseInt(k.split('-')[2],10)));
+  const today = new Date();
+  if(today.getFullYear()===YEAR && today.getMonth()===i){
+    selectedDay = today.getDate();
+  } else {
+    selectedDay = 1;
+  }
+  renderMonthNav();
+  await renderFolio();
+}
+
+/* ================= RENDER: FOLIO ================= */
+async function renderFolio(){
+  const main = document.getElementById('folio');
+  const dim = daysInMonth(currentMonth);
+  const startWd = firstWeekday(currentMonth);
+
+  main.innerHTML = `
+    <div class="folio-head">
+      <div>
+        <h2>${MONTH_NAMES[currentMonth]} ${YEAR}</h2>
+        <p class="intention">${MONTH_INTENTIONS[currentMonth]}</p>
+      </div>
+      <div class="month-stats">
+        <strong id="statCount">${monthEntryKeys.size} / ${dim}</strong>
+        days reflected upon
+      </div>
+    </div>
+
+    <div class="legend-row">
+      <span class="legend-chip shukr"><span class="ar">الشكر</span> Shukr · days 1–7</span>
+      <span class="legend-chip sadaqah"><span class="ar">الصدقة</span> Sadaqah · days 8–14</span>
+      <span class="legend-chip istighfar"><span class="ar">الاستغفار</span> Istighfar · days 15–21</span>
+      <span class="legend-chip tazkiyah"><span class="ar">التزكية</span> Tazkiyah · days 22–${dim}</span>
+    </div>
+
+    <div class="cal-grid" id="calGrid">
+      ${DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('')}
+    </div>
+
+    <div class="day-panel" id="dayPanel"></div>
+  `;
+
+  const grid = document.getElementById('calGrid');
+  for(let i=0;i<startWd;i++){
+    const e = document.createElement('div');
+    e.className = 'cal-cell empty';
+    grid.appendChild(e);
+  }
+  for(let d=1; d<=dim; d++){
+    const v = virtueForDay(d);
+    const cell = document.createElement('button');
+    cell.className = `cal-cell ${v}` + (monthEntryKeys.has(d) ? ' has-entry' : '');
+    cell.setAttribute('aria-pressed', d === selectedDay ? 'true':'false');
+    cell.setAttribute('aria-label', `${MONTH_NAMES[currentMonth]} ${d}, ${VIRTUES[v].en}`);
+    cell.innerHTML = `${d}<span class="fill-dot"></span>`;
+    cell.addEventListener('click', ()=> selectDay(d));
+    grid.appendChild(cell);
+  }
+
+  await selectDay(selectedDay, true);
+}
+
+async function selectDay(d, skipGridRefresh){
+  selectedDay = d;
+  if(!skipGridRefresh){
+    document.querySelectorAll('.cal-cell').forEach(c=>c.removeAttribute('aria-pressed'));
+  }
+  document.querySelectorAll('#calGrid .cal-cell:not(.empty)').forEach((c,idx)=>{
+    c.setAttribute('aria-pressed', (idx+1) === d ? 'true':'false');
+  });
+
+  const key = `entry:${dateStr(currentMonth, d)}`;
+  const saved = await storageGet(key);
+  currentEntry = saved ? Object.assign(emptyEntry(), saved, {
+    gratitudes: (saved.gratitudes && saved.gratitudes.length===3) ? saved.gratitudes : emptyEntry().gratitudes,
+    sadaqah: saved.sadaqah || emptyEntry().sadaqah
+  }) : emptyEntry();
+
+  renderDayPanel(d);
+}
+
+function renderDayPanel(d){
+  const v = virtueForDay(d);
+  const info = VIRTUES[v];
+  const panel = document.getElementById('dayPanel');
+  const prompt = promptForDay(currentMonth, d, v);
+
+  panel.innerHTML = `
+    <div class="day-head">
+      <div class="day-date">${formatLongDate(currentMonth, d)}</div>
+      <span class="virtue-pill ${v}"><span class="ar">${info.ar}</span> ${info.en}</span>
+    </div>
+    <p style="font-family:'Karla',sans-serif;font-size:0.85rem;color:var(--ink-soft);margin:-6px 0 16px;">${info.desc}</p>
+    <p class="prompt">${prompt}</p>
+
+    <span class="field-label">Reflection</span>
+    <textarea id="reflectionInput" placeholder="Write freely here...">${currentEntry.reflection || ''}</textarea>
+
+    <div class="trackers">
+      <div class="tracker-card">
+        <h4><i class="dot shukr"></i> Three Gratitudes</h4>
+        <div class="gratitude-line"><input type="text" data-g="0" placeholder="1." value="${escapeAttr(currentEntry.gratitudes[0])}"></div>
+        <div class="gratitude-line"><input type="text" data-g="1" placeholder="2." value="${escapeAttr(currentEntry.gratitudes[1])}"></div>
+        <div class="gratitude-line"><input type="text" data-g="2" placeholder="3." value="${escapeAttr(currentEntry.gratitudes[2])}"></div>
+      </div>
+
+      <div class="tracker-card">
+        <h4><i class="dot sadaqah"></i> Today's Sadaqah</h4>
+        <div class="sadaqah-row">
+          <input type="text" id="sadaqahDesc" placeholder="What did you give?" value="${escapeAttr(currentEntry.sadaqah.desc)}">
+          <select id="sadaqahType">
+            ${["Money","Time","Knowledge","Kindness","Other"].map(t=>`<option ${currentEntry.sadaqah.type===t?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="tracker-card">
+        <h4><i class="dot istighfar"></i> Istighfar Tally</h4>
+        <div class="istighfar-counter">
+          <button class="counter-btn" id="istighfarMinus" aria-label="Decrease count">−</button>
+          <span class="counter-num" id="istighfarNum">${currentEntry.istighfarCount}</span>
+          <button class="counter-btn" id="istighfarPlus" aria-label="Increase count">+</button>
+          <span class="counter-caption">times said today</span>
+        </div>
+      </div>
+
+      <div class="tracker-card" style="display:flex;align-items:center;">
+        <p style="font-family:'Karla',sans-serif;font-size:0.82rem;color:var(--ink-soft);margin:0;">
+          <i class="dot tazkiyah"></i>&nbsp; Everything you record here — reflection, gratitude, giving, and istighfar —
+          is what "Tazkiyah" means: the quiet, daily weaving of these three threads into one heart.
+        </p>
+      </div>
+    </div>
+
+    <div class="save-row">
+      <button class="btn btn-primary" id="saveDayBtn">Save Today's Entry</button>
+      <span class="save-status" id="saveStatus"></span>
+    </div>
+  `;
+
+  document.getElementById('istighfarPlus').addEventListener('click', ()=>{
+    currentEntry.istighfarCount++;
+    document.getElementById('istighfarNum').textContent = currentEntry.istighfarCount;
+    queueAutosaveHint();
+  });
+  document.getElementById('istighfarMinus').addEventListener('click', ()=>{
+    currentEntry.istighfarCount = Math.max(0, currentEntry.istighfarCount - 1);
+    document.getElementById('istighfarNum').textContent = currentEntry.istighfarCount;
+    queueAutosaveHint();
+  });
+  document.getElementById('saveDayBtn').addEventListener('click', ()=> saveCurrentDay(d));
+}
+
+function escapeAttr(s){
+  return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+function queueAutosaveHint(){
+  const st = document.getElementById('saveStatus');
+  if(st) st.textContent = 'Unsaved changes — click Save to keep them.';
+}
+
+async function saveCurrentDay(d){
+  const reflection = document.getElementById('reflectionInput').value;
+  const gratitudes = Array.from(document.querySelectorAll('[data-g]')).map(i=>i.value);
+  const sadaqah = { desc: document.getElementById('sadaqahDesc').value, type: document.getElementById('sadaqahType').value };
+  const istighfarCount = currentEntry.istighfarCount;
+
+  const obj = { reflection, gratitudes, sadaqah, istighfarCount, virtue: virtueForDay(d), date: dateStr(currentMonth,d) };
+  const hasContent = reflection.trim() || gratitudes.some(g=>g.trim()) || sadaqah.desc.trim() || istighfarCount>0;
+
+  const key = `entry:${dateStr(currentMonth, d)}`;
+  if(hasContent){
+    const ok = await storageSet(key, obj);
+    if(ok){
+      monthEntryKeys.add(d);
+      toast('Entry saved. May Allah accept it.');
+    } else {
+      toast('Could not save — please try again.');
+    }
+  } else {
+    await storageDelete(key);
+    monthEntryKeys.delete(d);
+    toast('Entry cleared (no content to save).');
+  }
+
+  document.getElementById('saveStatus').textContent = 'Saved just now.';
+  document.getElementById('statCount').textContent = `${monthEntryKeys.size} / ${daysInMonth(currentMonth)}`;
+  const cell = document.querySelectorAll('#calGrid .cal-cell:not(.empty)')[d-1];
+  if(cell){ cell.classList.toggle('has-entry', monthEntryKeys.has(d)); }
+}
+
+/* ================= ARABIC-TO-IMAGE (for crisp PDF rendering) ================= */
+async function arabicToImage(text, fontPx, color){
+  try{
+    await document.fonts.load(`${fontPx}px Amiri`);
+    await document.fonts.ready;
+  }catch(e){ /* proceed anyway */ }
+  const scale = 3;
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = `${fontPx*scale}px Amiri`;
+  const w = Math.ceil(measure.measureText(text).width) + 60*scale;
+  const h = Math.ceil(fontPx*scale*1.7);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.font = `${fontPx*scale}px Amiri`;
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.fillText(text, w - 20*scale, h/2);
+  return { dataUrl: canvas.toDataURL('image/png'), w: w/scale, h: h/scale };
+}
+
+/* ================= PDF EXPORT ================= */
+async function buildPdfCoverPage(doc, subtitle){
+  const pageW = doc.internal.pageSize.getWidth();
+  let y = 70;
+  try{
+    const bismillah = await arabicToImage('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', 26, '#0E4D46');
+    const imgW = Math.min(360, bismillah.w);
+    const imgH = imgW * (bismillah.h/bismillah.w);
+    doc.addImage(bismillah.dataUrl, 'PNG', (pageW-imgW)/2, y, imgW, imgH);
+    y += imgH + 10;
+  }catch(e){ /* skip image if it fails */ }
+
+  doc.setFont('times','italic'); doc.setFontSize(10); doc.setTextColor(90,90,90);
+  doc.text('In the name of Allah, the Most Gracious, the Most Merciful', pageW/2, y, { align:'center' });
+  y += 40;
+
+  doc.setFont('times','bold'); doc.setFontSize(28); doc.setTextColor(30,42,34);
+  doc.text('The Woven Heart', pageW/2, y, { align:'center' });
+  y += 22;
+  doc.setFont('times','normal'); doc.setFontSize(13); doc.setTextColor(60,60,60);
+  doc.text(subtitle, pageW/2, y, { align:'center' });
+  y += 8;
+  doc.setFontSize(11);
+  doc.text('A Reflection Journal — Gratitude, Sadaqah & Istighfar', pageW/2, y+14, { align:'center' });
+
+  y += 60;
+  doc.setDrawColor(168,118,44); doc.setLineWidth(1);
+  doc.line(pageW/2-70, y, pageW/2+70, y);
+
+  const bottom = doc.internal.pageSize.getHeight() - 60;
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(120,120,120);
+  doc.text('The Balanced Middle Path Academy', pageW/2, bottom, { align:'center' });
+  doc.text('Developed by Zaid Adib Ansari · Creed-to-Commerce™', pageW/2, bottom+14, { align:'center' });
+}
+
+async function addDayToPdf(doc, cursor, m, d){
+  const key = `entry:${dateStr(m,d)}`;
+  const entry = await storageGet(key);
+  if(!entry) return cursor;
+  const hasContent = entry.reflection?.trim() || (entry.gratitudes||[]).some(g=>g && g.trim()) || entry.sadaqah?.desc?.trim() || entry.istighfarCount>0;
+  if(!hasContent) return cursor;
+
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const marginX = 54;
+  let y = cursor;
+
+  function ensureSpace(need){
+    if(y + need > pageH - 50){ doc.addPage(); y = 56; }
+  }
+
+  ensureSpace(60);
+  const v = entry.virtue || virtueForDay(d);
+  const info = VIRTUES[v];
+  const colorMap = { shukr:[168,118,44], sadaqah:[14,77,70], istighfar:[124,45,45], tazkiyah:[44,62,99] };
+  const c = colorMap[v] || [30,42,34];
+
+  doc.setFont('times','bold'); doc.setFontSize(13); doc.setTextColor(30,42,34);
+  doc.text(formatLongDate(m,d), marginX, y);
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...c);
+  doc.text(`${info.en.toUpperCase()}`, pageW - marginX, y, { align:'right' });
+  y += 14;
+  doc.setDrawColor(...c); doc.setLineWidth(1.2);
+  doc.line(marginX, y, pageW-marginX, y);
+  y += 16;
+
+  if(entry.reflection && entry.reflection.trim()){
+    doc.setFont('times','italic'); doc.setFontSize(11); doc.setTextColor(40,40,40);
+    const lines = doc.splitTextToSize(entry.reflection.trim(), pageW - marginX*2);
+    lines.forEach(line=>{ ensureSpace(16); doc.text(line, marginX, y); y += 15; });
+    y += 6;
+  }
+
+  const g = (entry.gratitudes||[]).filter(x=>x && x.trim());
+  if(g.length){
+    ensureSpace(16);
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(168,118,44);
+    doc.text('GRATITUDE', marginX, y); y += 13;
+    doc.setFont('times','normal'); doc.setFontSize(10.5); doc.setTextColor(40,40,40);
+    g.forEach(item=>{
+      const lines = doc.splitTextToSize(`•  ${item}`, pageW-marginX*2-10);
+      lines.forEach(l=>{ ensureSpace(14); doc.text(l, marginX+6, y); y += 13; });
+    });
+    y += 4;
+  }
+
+  if(entry.sadaqah && entry.sadaqah.desc && entry.sadaqah.desc.trim()){
+    ensureSpace(16);
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(14,77,70);
+    doc.text('SADAQAH', marginX, y); y += 13;
+    doc.setFont('times','normal'); doc.setFontSize(10.5); doc.setTextColor(40,40,40);
+    const lines = doc.splitTextToSize(`${entry.sadaqah.desc.trim()}  (${entry.sadaqah.type||'Other'})`, pageW-marginX*2);
+    lines.forEach(l=>{ ensureSpace(14); doc.text(l, marginX, y); y += 13; });
+    y += 4;
+  }
+
+  if(entry.istighfarCount && entry.istighfarCount>0){
+    ensureSpace(16);
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(124,45,45);
+    doc.text('ISTIGHFAR', marginX, y);
+    doc.setFont('times','normal'); doc.setFontSize(10.5); doc.setTextColor(40,40,40);
+    doc.text(`Recited ${entry.istighfarCount} time(s)`, marginX+70, y);
+    y += 16;
+  }
+
+  y += 14;
+  return y;
+}
+
+async function exportMonthPdf(){
+  toast('Preparing PDF...');
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'pt', format:'a4' });
+  await buildPdfCoverPage(doc, `${MONTH_NAMES[currentMonth]} ${YEAR}`);
+  doc.addPage();
+  let y = 60;
+  const dim = daysInMonth(currentMonth);
+  let any = false;
+  for(let d=1; d<=dim; d++){
+    const before = y;
+    y = await addDayToPdf(doc, y, currentMonth, d);
+    if(y !== before) any = true;
+  }
+  if(!any){
+    doc.setFont('times','italic'); doc.setFontSize(12); doc.setTextColor(100,100,100);
+    doc.text('No entries recorded yet for this month.', 54, 70);
+  }
+  doc.save(`Woven-Heart-Journal-${MONTH_NAMES[currentMonth]}-${YEAR}.pdf`);
+  toast('PDF downloaded.');
+}
+
+async function exportYearPdf(){
+  toast('Preparing full-year PDF, this may take a moment...');
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'pt', format:'a4' });
+  await buildPdfCoverPage(doc, `Full Year ${YEAR}`);
+  for(let m=0; m<12; m++){
+    doc.addPage();
+    let y = 56;
+    doc.setFont('times','bold'); doc.setFontSize(16); doc.setTextColor(30,42,34);
+    doc.text(`${MONTH_NAMES[m]} ${YEAR}`, 54, y);
+    y += 26;
+    const dim = daysInMonth(m);
+    let any = false;
+    for(let d=1; d<=dim; d++){
+      const before = y;
+      y = await addDayToPdf(doc, y, m, d);
+      if(y !== before) any = true;
+    }
+    if(!any){
+      doc.setFont('times','italic'); doc.setFontSize(11); doc.setTextColor(120,120,120);
+      doc.text('No entries recorded for this month.', 54, y);
+    }
+  }
+  doc.save(`Woven-Heart-Journal-Full-Year-${YEAR}.pdf`);
+  toast('Full-year PDF downloaded.');
+}
+
+/* ================= ERASE ALL DATA ================= */
+let eraseArmed = false;
+let eraseArmTimer = null;
+async function handleEraseClick(){
+  const btn = document.getElementById('eraseBtn');
+  if(!eraseArmed){
+    eraseArmed = true;
+    btn.textContent = 'Click again to confirm erase';
+    btn.classList.add('armed');
+    clearTimeout(eraseArmTimer);
+    eraseArmTimer = setTimeout(()=>{
+      eraseArmed = false;
+      btn.textContent = 'Erase All Journal Data';
+      btn.classList.remove('armed');
+    }, 5000);
+    return;
+  }
+  clearTimeout(eraseArmTimer);
+  eraseArmed = false;
+  btn.textContent = 'Erasing...';
+  for(let m=0; m<12; m++){
+    const keys = await storageList(`entry:${YEAR}-${pad(m+1)}-`);
+    for(const k of keys){ await storageDelete(k); }
+  }
+  btn.textContent = 'Erase All Journal Data';
+  btn.classList.remove('armed');
+  toast('All journal data has been erased.');
+  await selectMonth(currentMonth);
+}
+
+/* ================= INIT ================= */
+document.getElementById('exportMonthBtn').addEventListener('click', exportMonthPdf);
+document.getElementById('exportYearBtn').addEventListener('click', exportYearPdf);
+document.getElementById('eraseBtn').addEventListener('click', handleEraseClick);
+
+(async function init(){
+  const today = new Date();
+  const startMonth = (today.getFullYear()===YEAR) ? today.getMonth() : 0;
+  renderMonthNav();
+  await selectMonth(startMonth);
+})();
+</script>
+</body>
+</html>
